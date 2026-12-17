@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "BIL002 BankAccount API",
+    "description": "BIL 002 Banka Hesap Yonetim API Postman Test Koleksiyonu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountNumber", "value": "1000000001" },
+    { "key": "targetAccountNumber", "value": "1000000002" }
+  ],
+  "item": [
+    {
+      "name": "1. Hesap Olustur (POST /api/accounts)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+              "var json = pm.response.json();",
+              "if (json.accountNumber) { pm.collectionVariables.set('accountNumber', json.accountNumber); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ownerName\": \"Ali Akyuz\",\n  \"accountType\": \"STANDARD\",\n  \"initialBalance\": 1000.0\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts"
+      }
+    },
+    {
+      "name": "2. Tum Hesaplari Listele (GET /api/accounts)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts"
+      }
+    },
+    {
+      "name": "3. Hesap Detayi (GET /api/accounts/{no})",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountNumber}}"
+      }
+    },
+    {
+      "name": "4. Para Yatir (POST /api/accounts/{no}/deposit)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 500.0,\n  \"description\": \"Postman para yatirma\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/{{accountNumber}}/deposit"
+      }
+    },
+    {
+      "name": "5. Para Cek (POST /api/accounts/{no}/withdraw)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 200.0,\n  \"description\": \"Postman para cekme\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/{{accountNumber}}/withdraw"
+      }
+    },
+    {
+      "name": "6. Transfer (POST /api/transactions/transfer)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccount\": \"{{accountNumber}}\",\n  \"toAccount\": \"{{targetAccountNumber}}\",\n  \"amount\": 100.0\n}"
+        },
+        "url": "{{baseUrl}}/api/transactions/transfer"
+      }
+    },
+    {
+      "name": "7. Hesap Ozeti - TDD (GET /api/accounts/{no}/summary)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountNumber}}/summary"
+      }
+    },
+    {
+      "name": "8. Islem Gecmisi (GET /api/accounts/{no}/transactions)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountNumber}}/transactions"
+      }
+    },
+    {
+      "name": "9. Hesap Dondur (POST /api/accounts/{no}/freeze)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts/{{accountNumber}}/freeze"
+      }
+    },
+    {
+      "name": "10. Hesap Aktiflestir (POST /api/accounts/{no}/unfreeze)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts/{{accountNumber}}/unfreeze"
+      }
+    }
+  ]
+}

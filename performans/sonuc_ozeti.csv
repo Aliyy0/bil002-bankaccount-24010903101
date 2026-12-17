@@ -1,0 +1,2 @@
+Senaryo,ParalelIstekSayisi,ToplamSure_ms,OrtalamaYanit_ms,P95_ms
+POST /api/accounts/{no}/deposit,50,3652,111.62,120
